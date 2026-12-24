@@ -55,3 +55,7 @@ The last command plays 100 parishes with each simulated player. A test holds the
 ## Not built yet
 
 Saving, more than one map, progress between runs, and larger threats than Husks.
+
+## Licence
+
+[MIT](LICENSE)
