@@ -1,0 +1,151 @@
+:root {
+  --ink: #2a1f2d;
+  --paper: #f7efe2;
+  --accent: #b8433b;
+  --cool: #2f7f86;
+  font:
+    15px/1.35 system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #efe3cc;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+header,
+aside,
+nav {
+  position: fixed;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+header {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+}
+header b {
+  font-variant-numeric: tabular-nums;
+}
+.meter {
+  display: inline-block;
+  width: 110px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  vertical-align: middle;
+  background: #fff;
+}
+.meter i {
+  display: block;
+  height: 100%;
+}
+#tower {
+  left: 10px;
+  bottom: 96px;
+  width: 230px;
+}
+#info {
+  right: 10px;
+  bottom: 96px;
+  width: 250px;
+  min-height: 120px;
+}
+nav {
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+p {
+  margin: 4px 0;
+}
+ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+button:hover:not(:disabled, [aria-pressed="true"]) {
+  background: #ffe9bd;
+}
+button:focus-visible {
+  outline: 3px solid var(--cool);
+  outline-offset: 1px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.gap {
+  flex: 1;
+}
+.bad {
+  color: var(--accent);
+  font-weight: 600;
+}
+.good {
+  color: var(--cool);
+  font-weight: 600;
+}
+dialog {
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+  color: inherit;
+  max-width: 640px;
+  padding: 18px;
+}
+dialog::backdrop {
+  background: #2a1f2d88;
+}
+.cards {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.cards button {
+  flex: 1;
+  text-align: left;
+  padding: 12px;
+}
+.cards strong {
+  display: block;
+  margin-bottom: 4px;
+}
