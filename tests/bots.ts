@@ -18,6 +18,9 @@ const wants = (g: G.Game): BuildingKind | null => {
   if (g.unlocked.includes("garden") && count("garden") * 2 * 0.5 < (g.people + g.sick) * 0.05)
     return "garden";
   if (g.unlocked.includes("chapel") && count("chapel") < 2) return "chapel";
+  if (g.unlocked.includes("cistern") && count("cistern") < 2) return "cistern";
+  if (g.unlocked.includes("infirmary") && g.sick > 0 && count("infirmary") < 1) return "infirmary";
+  if (g.unlocked.includes("lookout") && count("lookout") < 2) return "lookout";
   if (count("screen") < 8) return "screen";
   return null;
 };
@@ -25,10 +28,14 @@ const priority = (c: Card): number => {
   const order = [
     "garden",
     "chapel",
+    "cistern",
     "saltFilters",
     "thrift",
+    "infirmary",
     "tallMasonry",
+    "lookout",
     "openGates",
+    "waterTrain",
     "shortShifts",
     "buriedStore",
     "duct",

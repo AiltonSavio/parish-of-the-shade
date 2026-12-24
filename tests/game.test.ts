@@ -64,8 +64,34 @@ test("nobody is counted twice, and nothing goes negative or missing", () => {
       plannerBot(g);
       G.step(g);
       assert.ok(G.idle(g) >= 0, "idle");
+      assert.equal(g.roster.filter((p) => !p.sick).length, g.people);
+      assert.equal(g.roster.filter((p) => p.sick).length, g.sick);
       for (const n of [g.water, g.bricks, g.food, g.people, g.sick, g.hope, g.promise, g.scorch])
         assert.ok(Number.isFinite(n) && n >= 0);
     }
   }
+});
+
+test("a Husk crumbles in shade, and in the open it reaches the Tower and drinks", () => {
+  const drunk = (shaded: boolean) => {
+    const g = started();
+    g.bricks = 500;
+    if (shaded) for (const t of TILES.filter((t) => t.ring === 3)) G.build(g, t.id, "screen");
+    g.husks.push({ id: 99, x: 0.4, y: 2.9, health: G.HUSK_HEALTH });
+    for (let i = 0; i < 22 && g.husks.length > 0; i++) G.step(g);
+    return g.log.some((l) => l.text.includes("reached the Tower"));
+  };
+  assert.equal(drunk(false), true);
+  assert.equal(drunk(true), false);
+});
+
+test("keeping a vow pays Promise at the next dawn, and breaking one costs Hope", () => {
+  const dawn = (keep: boolean) => {
+    const g = started();
+    if (keep) for (const tile of [0, 1]) G.build(g, tile, "screen");
+    while (g.hour < 24) G.step(g);
+    return g;
+  };
+  assert.ok(dawn(true).promise > dawn(false).promise);
+  assert.ok(dawn(false).log.some((l) => l.text.includes("broken")));
 });

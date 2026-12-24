@@ -51,13 +51,22 @@ export function coverAt(
   return cover;
 }
 
-export const shadeAt = (tile: Tile, hour: number, blocks: readonly Block[]): number => {
+export const shadeAt = (
+  tile: Pick<Tile, "x" | "y">,
+  hour: number,
+  blocks: readonly Block[],
+  stretch = 1,
+): number => {
   const sun = sunAt(hour);
-  return coverAt(tile, sun.azimuth, sun.shadowPerHeight, blocks);
+  return coverAt(tile, sun.azimuth, sun.shadowPerHeight * stretch, blocks);
 };
 
-export const shelterAt = (tile: Tile, windFrom: number, blocks: readonly Block[]): number =>
-  coverAt(tile, windFrom, SHELTER_PER_HEIGHT, blocks);
+export const shelterAt = (
+  tile: Pick<Tile, "x" | "y">,
+  windFrom: number,
+  blocks: readonly Block[],
+  stretch = 1,
+): number => coverAt(tile, windFrom, SHELTER_PER_HEIGHT * stretch, blocks);
 
 /** Each tile's share of the Tower's mist. Ducts carry it outward when they join up with ring 1. */
 export function mistMap(ducts: ReadonlySet<number>): number[] {

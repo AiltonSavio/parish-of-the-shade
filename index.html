@@ -5,14 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Parish of the Shade</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="/src/view/style.css" />
   </head>
   <body>
     <canvas id="pan"></canvas>
-    <header id="stocks"></header>
-    <aside id="tower"></aside>
-    <aside id="info"></aside>
-    <nav id="bar"></nav>
+    <section id="title">
+      <h1>Parish of the Shade</h1>
+      <p id="loading" role="status">Raising the Tower… <span id="loaded">0%</span></p>
+      <button id="begin" hidden>Begin</button>
+    </section>
+    <div id="game" hidden>
+      <header id="stocks"></header>
+      <section id="vow"></section>
+      <section id="news" aria-live="polite"></section>
+      <aside id="tower"></aside>
+      <aside id="info"></aside>
+      <nav id="bar"></nav>
+      <nav id="clock"></nav>
+    </div>
     <dialog id="modal"></dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
